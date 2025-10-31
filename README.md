@@ -1,36 +1,143 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎯 Analisador de Perfis LinkedIn
 
-## Getting Started
+Uma aplicação web moderna construída com Next.js e React que automatiza a análise e seleção de candidatos do LinkedIn, encontrando os perfis mais aderentes a uma vaga através de algoritmos de pontuação inteligentes.
 
-First, run the development server:
+## ✨ Funcionalidades
+
+- **Descrição de Vaga Estruturada**: Interface intuitiva para cadastrar todos os requisitos da posição
+- **Upload de Perfis em Massa**: Suporte para importação via CSV ou JSON
+- **Análise Automatizada**: Sistema de pontuação baseado em múltiplos critérios
+- **Top 5 Candidatos**: Ranking automático dos perfis mais qualificados
+- **Justificativas Detalhadas**: Explicação clara do score de cada candidato
+
+## 🚀 Como Funciona
+
+O sistema utiliza um algoritmo de pontuação ponderada que avalia:
+
+- **Escolaridade** (20 pontos): Compatibilidade com o grau de formação exigido
+- **Habilidades Obrigatórias** (30 pontos): Match com conhecimentos essenciais
+- **Habilidades Desejadas** (20 pontos): Bônus por competências diferenciais
+- **Experiência Profissional** (30 pontos): Adequação aos anos de experiência requeridos
+
+**Score Total**: 100 pontos possíveis
+
+## 📋 Pré-requisitos
+
+- Node.js 14.x ou superior
+- npm ou yarn
+
+## 🔧 Instalação
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Clone o repositório
+git clone https://github.com/seu-usuario/linkedin-analyzer.git
+
+# Entre no diretório
+cd linkedin-analyzer
+
+# Instale as dependências
+npm install
+# ou
+yarn install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🏃 Executando o Projeto
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Modo desenvolvimento
+npm run dev
+# ou
+yarn dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Modo produção
+npm run build
+npm start
+```
 
-## Learn More
+Acesse `http://localhost:3000` no seu navegador.
 
-To learn more about Next.js, take a look at the following resources:
+## 📁 Formato dos Arquivos de Entrada
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### CSV (Recomendado)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```csv
+name,linkedin_url,education,skills,experience
+João Silva,https://linkedin.com/in/joaosilva,Bacharelado em Ciência da Computação,"JavaScript, React, Node.js",5
+Maria Santos,https://linkedin.com/in/mariasantos,Mestrado em Engenharia,"Python, Django, AWS",8
+```
 
-## Deploy on Vercel
+### JSON
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```json
+[
+  {
+    "name": "João Silva",
+    "linkedin_url": "https://linkedin.com/in/joaosilva",
+    "education": "Bacharelado em Ciência da Computação",
+    "skills": "JavaScript, React, Node.js",
+    "experience": "5"
+  }
+]
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Campos Obrigatórios
+
+- `name`: Nome completo do candidato
+- `linkedin_url`: Link do perfil no LinkedIn
+- `education`: Grau de escolaridade
+- `skills`: Habilidades técnicas (separadas por vírgula)
+- `experience`: Anos de experiência (número)
+
+## 🎨 Tecnologias Utilizadas
+
+- **Next.js 14**: Framework React com App Router
+- **React 18**: Biblioteca para interfaces
+- **Tailwind CSS**: Estilização utility-first
+- **Lucide React**: Ícones modernos
+- **TypeScript**: Tipagem estática (opcional)
+
+## 📊 Fluxo de Uso
+
+1. **Passo 1**: Preencha os requisitos da vaga (título, escolaridade, habilidades, experiência)
+2. **Passo 2**: Faça upload do arquivo CSV ou JSON com os perfis dos candidatos
+3. **Passo 3**: Visualize o ranking dos 5 candidatos mais aderentes com justificativas detalhadas
+
+## 🎯 Exemplo de Análise
+
+Para uma vaga de **Desenvolvedor Full Stack Sênior** que requer:
+- Bacharelado em Computação
+- React, Node.js, TypeScript (obrigatórios)
+- AWS, Docker (desejados)
+- 5 anos de experiência
+
+O sistema irá:
+- ✅ Pontuar positivamente perfis com formação adequada
+- ✅ Priorizar candidatos com todas as habilidades obrigatórias
+- ✅ Dar bônus para habilidades desejadas encontradas
+- ✅ Avaliar proporcionalmente a experiência profissional
+
+## 🤝 Contribuindo
+
+Contribuições são bem-vindas! Sinta-se à vontade para:
+
+1. Fazer um fork do projeto
+2. Criar uma branch para sua feature (`git checkout -b feature/NovaFuncionalidade`)
+3. Commit suas mudanças (`git commit -m 'Adiciona nova funcionalidade'`)
+4. Push para a branch (`git push origin feature/NovaFuncionalidade`)
+5. Abrir um Pull Request
+
+## 📝 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+
+## 👨‍💻 Autor
+
+Desenvolvido com ❤️ para otimizar processos de recrutamento e seleção.
+
+## 📞 Suporte
+
+Para dúvidas ou sugestões, abra uma issue no GitHub ou entre em contato através do LinkedIn.
+
+---
+
+**Nota**: Esta é uma ferramenta de apoio à decisão. A avaliação final dos candidatos deve sempre considerar aspectos adicionais em entrevistas e dinâmicas específicas.
